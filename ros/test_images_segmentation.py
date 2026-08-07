@@ -7,14 +7,9 @@
 """Test UCN on ros images"""
 
 import torch
-import torch.nn.parallel
 import torch.backends.cudnn as cudnn
-import torch.utils.data
-import tf
-import rosnode
 import message_filters
 import cv2
-import torch.nn as nn
 import threading
 import argparse
 import pprint
@@ -24,7 +19,6 @@ import numpy as np
 import _init_paths
 import networks
 import rospy
-import copy
 
 from utils.blob import pad_im
 from sensor_msgs.msg import Image, CameraInfo
