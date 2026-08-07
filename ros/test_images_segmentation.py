@@ -154,7 +154,8 @@ class ImageListener:
         if cfg.INPUT == 'DEPTH' or cfg.INPUT == 'RGBD':
             height = im_color.shape[0]
             width = im_color.shape[1]
-            xyz_img = compute_xyz(depth_img, self.fx, self.fy, self.px, self.py, height, width)
+            im_scale = cfg.TEST.SCALES_BASE[0]
+            xyz_img = compute_xyz(depth_img, self.fx * im_scale, self.fy * im_scale, self.px * im_scale, self.py * im_scale, height, width)
             depth_blob = torch.from_numpy(xyz_img).permute(2, 0, 1)
             sample['depth'] = depth_blob.unsqueeze(0)
 
