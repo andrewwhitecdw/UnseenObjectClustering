@@ -134,7 +134,7 @@ class ImageListener:
     def run_network(self):
 
         with lock:
-            if listener.im is None:
+            if self.im is None:
               return
             im_color = self.im.copy()
             depth_img = self.depth.copy()
